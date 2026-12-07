@@ -87,6 +87,10 @@ CONSUL_CHARMS = [
     "consul-client",
 ]
 
+ROLE_DISTRIBUTOR_CHARMS = [
+    "role-distributor",
+]
+
 OPENSTACK_SNAPS = [
     "openstack",
     "openstack-hypervisor",
@@ -120,7 +124,6 @@ DEPENDENT_CHARMS = {
     "microceph": None,
     "microovn": None,
     "microcluster-token-distributor": "v1",
-    "role-distributor": "latest",
     "multus": "latest",
     # observability feature: local COS stack and hardware observer
     # (the COS traefik instance deploys the same traefik-k8s charm)
@@ -152,18 +155,21 @@ TRACKS = {
         "ovn": "23.03",
         "rabbitmq-k8s": "3.12",
         "designate-bind-k8s": "9",
+        "role-distributor": "latest",
     },
     "bobcat": {
         "openstack": "2023.2",
         "ovn": "23.09",
         "rabbitmq-k8s": "3.12",
         "designate-bind-k8s": "9",
+        "role-distributor": "latest",
     },
     "caracal": {
         "openstack": "2024.1",
         "ovn": "24.03",
         "rabbitmq-k8s": "3.12",
         "designate-bind-k8s": "9",
+        "role-distributor": "latest",
         "consul": "1.19",
         "microceph": "squid",
         "k8s": "1.32-classic",
@@ -173,6 +179,7 @@ TRACKS = {
         "ovn": "25.03",
         "rabbitmq-k8s": "3.12",
         "designate-bind-k8s": "9",
+        "role-distributor": "latest",
         "consul": "1.19",
         "microceph": "squid",
         "k8s": "1.32-classic",
@@ -182,6 +189,7 @@ TRACKS = {
         "ovn": "26.03",
         "rabbitmq-k8s": "4.0",
         "designate-bind-k8s": "9",
+        "role-distributor": "latest",
         "consul": "1.19",
         "microceph": "tentacle",
         "k8s": "1.36-classic",
@@ -684,6 +692,7 @@ def promote(
         ("openstack", OPENSTACK_CHARMS),
         ("ovn", OVN_CHARMS),
         ("consul", CONSUL_CHARMS),
+        ("role-distributor", ROLE_DISTRIBUTOR_CHARMS),
         ("rabbitmq-k8s", ["rabbitmq-k8s"]),
         ("designate-bind-k8s", ["designate-bind-k8s"]),
     ]
